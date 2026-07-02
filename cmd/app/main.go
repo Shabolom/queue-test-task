@@ -2,7 +2,6 @@ package main
 
 import (
 	"flag"
-	"fmt"
 	"net/http"
 	queueHttp "queue-test-proj/internal/handler"
 	"queue-test-proj/internal/router"
@@ -17,8 +16,6 @@ func main() {
 	queueHandler := queueHttp.New(brokerService)
 
 	mux := router.New(queueHandler)
-
-	fmt.Printf("[START] listen port=%s\n", *port)
 
 	if err := http.ListenAndServe(":"+*port, mux); err != nil {
 		panic(err)

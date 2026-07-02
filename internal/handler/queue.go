@@ -25,11 +25,6 @@ func New(broker Broker) *QueueHandler {
 }
 
 func (h *QueueHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	fmt.Printf("[HTTP] %s %s rawQuery=%q\n",
-		r.Method,
-		r.URL.Path,
-		r.URL.RawQuery,
-	)
 
 	name := strings.Trim(r.URL.Path, "/")
 	if name == "" {
